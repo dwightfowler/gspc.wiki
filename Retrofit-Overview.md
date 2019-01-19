@@ -11,7 +11,7 @@ public interface IntrinioApi {
 }
 ```
 
-### Call<String>
+### Call\<String\>
 Since we've added the Retrofit ScalarsConverter factory first, we can retrieve the entire HTTP response body as a string. This is very convenient, since Intrinio's API returns market indices as a non-JSON string.
 
 ### @HeaderMap or @Header?

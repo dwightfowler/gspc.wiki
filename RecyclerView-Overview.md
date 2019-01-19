@@ -27,13 +27,13 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 ```
 
 Here a breakdown on what's going on:
-1. `@BindView(R.id.quoteList)` finds the recycler view and assigns it to the `priceList` variable.
+1. `@BindView(R.id.quoteList)` finds the recycler view by its' resource id and assigns it to the `priceList` variable.
 2. `priceList.setHasFixedSize(true)` allows the RecyclerView to optimize its' layout.
 3. `priceList.setLayoutManager(new LinearLayoutManager(this))` assigns a simple vertical, linear layout format to the RecyclerView. This is the normal vertical list that we are all familiar with.
-4. `adapter = new PriceAdapter(this)` instantiates our custom RecyclerView.Adapter<MyCustomeViewHolder>. This is were all the magic happens.
+4. `adapter = new PriceAdapter(this)` instantiates our custom RecyclerView.Adapter<MyCustomeViewHolder>. The adapter is were all the magic happens.
 5. `priceList.setAdapter(adapter)` assigns our custom adapter to the RecyclerView.
 
-## RecyclerViewAdapter
+## RecyclerView.Adapter<MyCustomViewHolder>
 What a pain in the butt. Nothing should be this hard to figure out. Went through have a dozen examples before piecing this together.
 
 ```java

@@ -1,4 +1,7 @@
-# Simple RecyclerView Template
+# Overview
+I want to develop a set of simple templates that show how to use all the major components of Android. This example uses Retrofit to call the `https://api-v2.intrinio.com/` RESTful API. It retrieves the latest value of the S&P 500 index, and displays the result in a RecyclerView list.
+
+# The RecyclerView Example
 This is an Android app that demonstrates the key components you need to implement to use a [RecyclerView](https://developer.android.com/guide/topics/ui/layout/recyclerview). This app includes several other 3rd party libraries:
 * [AndroidX](https://developer.android.com/jetpack/androidx/)
 * [ButterKnife](http://jakewharton.github.io/butterknife/)
@@ -9,8 +12,8 @@ This is an Android app that demonstrates the key components you need to implemen
 I chose to include AndroidX from the initial project creation dialog.
 ![AndroidX check-box](https://github.com/dwightfowler/gspc/blob/master/wiki/images/AndroidX.png)
 
-It adds the following to the app module dependencies:
-```gradle
+It automatically adds the following items to the app module's `build.gradle` dependencies:
+```groovy
 dependencies {
     implementation fileTree(include: ['*.jar'], dir: 'libs')
     implementation 'androidx.appcompat:appcompat:1.1.0-alpha01'
@@ -22,9 +25,9 @@ dependencies {
 }
 ```
 ## Including ButterKnife
-As of Jan 15, 2019, ButterKnife is not compatible with `'com.android.tools.build:gradle:3.3.0'` build tools and the AndroidX 'Jetifier' process. In order to get the ButterKnife library and annotation processor to work, the general consensus is to 
+As of Jan 15, 2019, ButterKnife is not compatible with `'com.android.tools.build:gradle:3.3.0'` build tools and the AndroidX 'Jetifier' process. In order to get the ButterKnife library and annotation processor to work:
 * Black-list ButterKnife from being jetified
-* Use the latest build of ButterKnife
+* Use the latest SNAPSHOT build of ButterKnife
 
 Black-list ButterKnife by adding the following line to the `gradle.properties` file:
 ```
@@ -44,7 +47,7 @@ allprojects {
 }
 ```
 
-Add the ButterKnife dependencies:
+Include ButterKnife's SNAPSHOT builds in the dependencies:
 
 ```gradle
 dependencies {
@@ -56,14 +59,16 @@ dependencies {
 ```
 ## Set-up Retrofit
 There was nothing simple about figuring out how to set up Retrofit to accept `String` data as well as JSON data in the body of the HTTP response. After a couple of hours of Googling I concluded this is one way to set up Retrofit:
-1. Add the following to the app `build.gradle` dependencies
+1. Add the following to the app module's `build.gradle` dependencies
     1. Retrofit
     2. Google GSON
     3. Retrofit's GSON converter
-    4. Include Retrofit Scalars converter
+    4. Retrofit's Scalars converter
 2. In code, make sure to add the Scalar converter factory before the GSON converter factory
 
 ```groovy
+dependencies {
+    ⋮
     implementation 'com.squareup.retrofit2:retrofit:2.5.0'
     implementation 'com.google.code.gson:gson:2.8.5'
     implementation 'com.squareup.retrofit2:converter-gson:2.4.0'

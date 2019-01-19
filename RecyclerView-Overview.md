@@ -33,8 +33,8 @@ Here a breakdown on what's going on:
 4. `adapter = new PriceAdapter(this)` instantiates our custom RecyclerView.Adapter<MyCustomeViewHolder>. The adapter is were all the magic happens.
 5. `priceList.setAdapter(adapter)` assigns our custom adapter to the RecyclerView.
 
-## RecyclerView.Adapter<MyCustomViewHolder>
-What a pain in the butt. Nothing should be this hard to figure out. Went through have a dozen examples before piecing this together.
+## RecyclerView.Adapter\<MyCustomViewHolder\>
+What a pain in the butt. Nothing should be this hard to figure out. Went through half a dozen examples before piecing this together.
 
 ```java
 public class PriceAdapter extends RecyclerView.Adapter<PriceAdapter.PriceViewHolder> {

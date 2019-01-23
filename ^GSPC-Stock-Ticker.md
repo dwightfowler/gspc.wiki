@@ -28,7 +28,7 @@ dependencies {
 As of Jan 15, 2019, ButterKnife is not compatible with `'com.android.tools.build:gradle:3.3.0'` build tools and the AndroidX 'Jetifier' process. In order to get the ButterKnife library and annotation processor to work:
 * Black-list ButterKnife from being jetified
 * Use the latest SNAPSHOT build of ButterKnife
-* Set Java version compatibility to 1.8
+* Also, we need to set Java version compatibility to 1.8
 
 Black-list ButterKnife by adding the following line to the `gradle.properties` file:
 ```
@@ -48,7 +48,7 @@ allprojects {
 }
 ```
 
-Include ButterKnife's SNAPSHOT builds in the dependencies:
+Include ButterKnife's SNAPSHOT builds in the **app**'s dependencies:
 
 ```gradle
 dependencies {
@@ -58,12 +58,18 @@ dependencies {
     ⋮
 }
 ```
+
 Set Java version compatibility to 1.8
+
 ```groovy
+android {
+    ⋮
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
     }
+    ⋮
+}
 ```
 
 ## Set-up Retrofit

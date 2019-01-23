@@ -13,7 +13,7 @@ I chose to include AndroidX from the initial project creation dialog.
 ![AndroidX check-box](https://github.com/dwightfowler/gspc/blob/master/wiki/images/AndroidX.png)
 
 It automatically adds the following items to the app module's `build.gradle` dependencies:
-```groovy
+```gradle
 dependencies {
     implementation fileTree(include: ['*.jar'], dir: 'libs')
     implementation 'androidx.appcompat:appcompat:1.1.0-alpha01'
@@ -30,9 +30,18 @@ As of Jan 15, 2019, ButterKnife is not compatible with `'com.android.tools.build
 * Use the latest SNAPSHOT build of ButterKnife
 * Also, we need to set Java version compatibility to 1.8
 
-Black-list ButterKnife by adding the following line to the `gradle.properties` file:
-```
+For AndroidX, Black-list ButterKnife by adding the following line to the `gradle.properties` file:
+```properties
 android.jetifier.blacklist = butterknife-compiler
+```
+
+If using the older support libraries, turn off desugaring to eliminate compile-time warnings:
+
+```properties
+android.enableSeparateAnnotationProcessing=true
+
+android.enableD8=true
+android.enableD8.desugaring=false
 ```
 
 Add `Sonatype SNAPSHOTs` to the **project's** `build.gradle` dependencies:
@@ -61,7 +70,7 @@ dependencies {
 
 Set Java version compatibility to 1.8
 
-```groovy
+```gradle
 android {
     ⋮
     compileOptions {
@@ -81,16 +90,20 @@ There was nothing simple about figuring out how to set up Retrofit to accept `St
     4. Retrofit's Scalars converter
 2. In code, make sure to add the Scalar converter factory before the GSON converter factory
 
-```groovy
+```gradle
 dependencies {
     ⋮
     implementation 'com.squareup.retrofit2:retrofit:2.5.0'
     implementation 'com.google.code.gson:gson:2.8.5'
     implementation 'com.squareup.retrofit2:converter-gson:2.4.0'
     implementation 'com.squareup.retrofit2:converter-scalars:2.1.0'
+    ⋮
+}
 ```
 Add the convert factories in the right order: Scalars first, then GSON. 
 ```java
+public class WebServices {
+
     public static Retrofit getRetrofit(){
         Gson gson = new GsonBuilder().setLenient().create();
 
@@ -102,4 +115,5 @@ Add the convert factories in the right order: Scalars first, then GSON.
 
         return retrofit;
     }
+}
 ```

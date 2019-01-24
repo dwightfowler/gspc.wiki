@@ -32,7 +32,12 @@ As of Jan 15, 2019, ButterKnife is not compatible with `'com.android.tools.build
 
 For AndroidX, Black-list ButterKnife by adding the following line to the `gradle.properties` file:
 ```properties
+# Prevent ButterKnife from getting caught up in the Android-X jetifier
 android.jetifier.blacklist = butterknife-compiler
+
+# Run annotation processing in a separate task and make compilation incremental
+# This eliminates a gradle compile warning
+android.enableSeparateAnnotationProcessing=true
 ```
 
 If using the older support libraries, turn off desugaring to eliminate compile-time warnings:
